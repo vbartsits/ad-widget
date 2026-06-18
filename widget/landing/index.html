@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Target Site (simulated)</title>
+    <link rel="stylesheet" href="landing.css" />
+  </head>
+  <body>
+    <video src="../assets/target.mp4" autoplay muted loop playsinline></video>
+    <h1>You've landed on the target site</h1>
+    <table id="paramsTable"></table>
+    <p class="empty" id="emptyState" hidden>
+      No query params received — did you open this page directly?
+    </p>
+
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const table = document.getElementById("paramsTable");
+      const rows = Array.from(params.entries());
+
+      if (rows.length === 0) {
+        document.getElementById("emptyState").hidden = false;
+      } else {
+        rows.forEach(function (pair) {
+          const tr = document.createElement("tr");
+          const keyTd = document.createElement("td");
+          const valTd = document.createElement("td");
+          keyTd.textContent = pair[0];
+          valTd.textContent = pair[1];
+          tr.appendChild(keyTd);
+          tr.appendChild(valTd);
+          table.appendChild(tr);
+        });
+      }
+    </script>
+  </body>
+</html>

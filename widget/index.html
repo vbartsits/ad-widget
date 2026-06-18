@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ad widget</title>
+    <link rel="stylesheet" href="widget.css" />
+  </head>
+  <body>
+    <div class="ad-widget" id="adWidget">
+      <video
+        id="adWidgetVideo"
+        class="ad-widget__video"
+        src="assets/banner.mp4"
+        autoplay
+        muted
+        loop
+        playsinline
+      ></video>
+      <div class="ad-widget__overlay">
+        <p class="ad-widget__offer" id="adWidgetOffer">
+          Limited-time offer — try it free today
+        </p>
+        <button class="ad-widget__cta" id="ctaButton" type="button">
+          Claim offer
+        </button>
+      </div>
+    </div>
+    <script src="widget.js"></script>
+  </body>
+</html>
